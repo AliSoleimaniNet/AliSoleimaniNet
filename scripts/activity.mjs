@@ -35,10 +35,12 @@ for (const e of Array.isArray(events) ? events : []) {
   } else if (e.type === 'ReleaseEvent' && p.action === 'published') {
     lines.push({ kind: 'text', d, text: `🏷️ Released [${p.release.tag_name}](${p.release.html_url}) of ${repoLink(repo)}` });
   } else if (e.type === 'PullRequestEvent' && ['opened', 'closed'].includes(p.action)) {
-    const pr = p.pull_request, verb = p.action === 'closed' ? (pr.merged ? 'Merged' : 'Closed') : 'Opened';
-    lines.push({ kind: 'text', d, text: `🔀 ${verb} PR [#${pr.number} ${pr.title.slice(0, 60)}](${pr.html_url}) in ${repoLink(repo)}` });
+    // the events API may send a trimmed pull request without title or html_url
+    const pr = p.pull_request ?? {}, num = pr.number ?? p.number, verb = p.action === 'closed' ? (pr.merged ? 'Merged' : 'Closed') : 'Opened';
+    const title = pr.title ? ` ${pr.title.slice(0, 60)}` : '';
+    lines.push({ kind: 'text', d, text: `🔀 ${verb} PR [#${num}${title}](${pr.html_url ?? `https://github.com/${repo}/pull/${num}`}) in ${repoLink(repo)}` });
   } else if (e.type === 'IssuesEvent' && p.action === 'opened') {
-    lines.push({ kind: 'text', d, text: `🐞 Opened issue [#${p.issue.number} ${p.issue.title.slice(0, 60)}](${p.issue.html_url}) in ${repoLink(repo)}` });
+    lines.push({ kind: 'text', d, text: `🐞 Opened issue [#${p.issue?.number}${p.issue?.title ? ` ${p.issue.title.slice(0, 60)}` : ''}](${p.issue?.html_url ?? `https://github.com/${repo}/issues/${p.issue?.number}`}) in ${repoLink(repo)}` });
   } else if (e.type === 'WatchEvent') {
     lines.push({ kind: 'text', d, text: `⭐ Starred ${repoLink(repo)}` });
   } else if (e.type === 'ForkEvent') {
