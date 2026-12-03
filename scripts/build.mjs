@@ -19,8 +19,10 @@ const out = (rel, svg) => { const p = join(A, rel); mkdirSync(dirname(p), { recu
 
 const PILLS = [
   { id: 'helpsy', label: 'Tech Lead & Architect @ Helpsy', href: 'https://helpsy.ir', glyph: 'briefcase' },
+  { id: 'barnabus', label: 'Tech Lead @ Barnabus', href: 'https://barnabus.ai', glyph: 'key' },
+  { id: 'oje', label: 'Co-founder & CTO @ OjeAmoozesh', href: 'https://ojeamoozesh.ir', glyph: 'book' },
+  { id: 'bazyaft', label: 'Founder @ Bazyaft', href: `${SITE}/#project-bazyaft`, glyph: 'recycle' },
   { id: 'gymivo', label: 'Co-founder @ Gymivo', href: `${SITE}/#project-gymivo`, glyph: 'rocket' },
-  { id: 'barnabus', label: 'Go IAM @ Barnabus', href: 'https://barnabus.ai', glyph: 'key' },
   { id: 'stack', label: 'System design · .NET · Go', href: `${SITE}/#architecture`, glyph: 'layers' },
   { id: 'msc', label: 'M.Sc. SE · University of Isfahan', href: LINKEDIN, glyph: 'cap' },
   { id: 'location', label: 'Isfahan, Iran · open to remote', href: `${SITE}/#contact`, glyph: 'pin' },
@@ -39,25 +41,41 @@ const SECTIONS = [
   { id: 'architecture', n: '04', title: 'System design', sub: 'The reference architecture I design towards, not any one product', href: `${SITE}/#architecture`, hint: 'interactive on the site' },
   { id: 'principles', n: '05', title: 'How I work', sub: 'Principles I keep coming back to', href: `${SITE}/#principles`, hint: 'on the site' },
   { id: 'experience', n: '06', title: 'Experience', sub: 'Where I have shipped', href: LINKEDIN, hint: 'full history on LinkedIn' },
-  { id: 'stack', n: '07', title: 'Stack', sub: 'Every chip links to the tool', href: `${SITE}/#stack`, hint: 'on the site' },
-  { id: 'activity', n: '08', title: 'Activity', sub: 'Regenerated every 6 hours, private work included', href: GH, hint: 'contribution graph' },
-  { id: 'contact', n: '09', title: 'Let us talk', sub: 'Backend, platform and tech-lead roles, .NET and Go consulting', href: `${SITE}/#contact`, hint: 'contact page' },
+  { id: 'research', n: '07', title: 'Research', sub: 'Graduate work at the University of Isfahan', href: `${SITE}/#research`, hint: 'on the site' },
+  { id: 'stack', n: '08', title: 'Stack', sub: 'Every chip links to the tool', href: `${SITE}/#stack`, hint: 'on the site' },
+  { id: 'activity', n: '09', title: 'Activity', sub: 'Regenerated every 6 hours, private work included', href: GH, hint: 'contribution graph' },
+  { id: 'contact', n: '10', title: 'Let us talk', sub: 'Backend, platform and tech-lead roles, .NET and Go consulting', href: `${SITE}/#contact`, hint: 'contact page' },
 ];
 
 const PROJECTS = [
   {
     id: 'helpsy', kicker: 'TECH LEAD & ARCHITECT · PRODUCTION', title: 'Helpsy', sub: 'Mental-health clinic & therapy platform', site: 'helpsy.ir',
-    lines: ['Multi-tenant platform for clinics and therapists', 'Booking, payments, psychology tests, ticketing', 'I designed the architecture and lead the teams'],
-    tags: ['.NET', 'gRPC', 'RabbitMQ', 'PostgreSQL', 'Redis', 'Next.js'],
+    lines: ['Multi-tenant platform for clinics and therapists', 'Led the move to the rebuilt platform in 2026', 'Zero-downtime releases, full observability'],
+    tags: ['.NET', 'gRPC', 'RabbitMQ', 'PostgreSQL', 'Redis', 'GitLab CI'],
   },
   {
-    id: 'barnabus', kicker: 'GO · PRODUCTION', title: 'Barnabus IAM', sub: 'Identity & access platform', site: 'barnabus.ai',
-    lines: ['Designed and built the Go identity provider', 'Single sign-on, MFA and OAuth2 / OIDC flows', 'Multi-tenant, audited, fully instrumented'],
-    tags: ['Go', 'OAuth2 / OIDC', 'PostgreSQL', 'Redis', 'OTel'],
+    id: 'barnabus', kicker: 'TECH LEAD · PRODUCTION', title: 'Barnabus', sub: 'Healthcare product family', site: 'barnabus.ai',
+    lines: ['Lead the backend and development team', 'Built the Go identity provider: SSO, MFA, OIDC', 'Own architecture, AWS infrastructure and DevOps'],
+    tags: ['Go', 'OAuth2 / OIDC', 'PostgreSQL', 'AWS EC2', 'OTel'],
+  },
+  {
+    id: 'watch', kicker: 'BUILT FOR HELPSY & BARNABUS', title: 'Watch', sub: 'Monitoring with AI-assisted analysis', site: 'production',
+    lines: ['Services, errors, releases, alerts in one place', 'Logs and traces behind single sign-on', 'AI analysis made our support much faster'],
+    tags: ['Go', 'React', 'Prometheus', 'Loki', 'Tempo', 'LLM'],
+  },
+  {
+    id: 'ojeamoozesh', kicker: 'CO-FOUNDER & CTO · REBUILDING', title: 'OjeAmoozesh', sub: 'Study planning & counseling platform', site: 'ojeamoozesh.ir',
+    lines: ['Study tracking, counselors, exams, marketplace', 'Legacy monolith to .NET 10 + Next.js', 'Messenger mini-apps and an MCP server for AI'],
+    tags: ['.NET 10', 'PostgreSQL', 'Redis', 'Next.js', 'MCP'],
+  },
+  {
+    id: 'bazyaft', kicker: 'FOUNDER & ARCHITECT · IN PROGRESS', title: 'Bazyaft', sub: 'Recyclables pickup for homes and industry', site: 'my own product',
+    lines: ['Customer, driver, marketer and admin apps', 'Live operations map, routes, invoices, balances', 'Runs on Iran\'s national network in cutoffs'],
+    tags: ['.NET 11', 'PostGIS', 'SignalR', 'Next.js', 'PWA'],
   },
   {
     id: 'gymivo', kicker: 'CO-FOUNDER · LAUNCHING SOON', title: 'Gymivo', sub: 'Fitness platform for athletes and coaches', site: 'gymivo.ir',
-    lines: ['Find a coach, get a workout plan, track progress', 'Challenges, exercise library and coach chat', 'Co-founder, I designed and lead the .NET backend'],
+    lines: ['Find a coach, get a workout plan, track progress', '3D exercise animations and muscle maps', 'Co-founder, I designed and lead the .NET backend'],
     tags: ['.NET 10', 'Clean Arch', 'EF Core', 'PostgreSQL', 'Next.js'],
   },
   {
@@ -81,13 +99,15 @@ const PRINCIPLES = [
   ['Offline is a feature', 'Kiosks and flaky networks taught me store-and-', 'forward, idempotency keys and reconciliation.'],
 ];
 
-// Order is curated by hand (not sorted). Barnabus must never show "now".
+// Order is curated by hand (not sorted).
 const EXPERIENCE = [
-  { id: 'helpsy', period: 'Aug 2024 — now', role: 'Tech Lead & Software Architect', org: 'Helpsy', href: 'https://helpsy.ir', note: 'Designed the architecture · lead backend and frontend teams · run the servers', current: true },
+  { id: 'helpsy', period: 'Aug 2024 — now', role: 'Tech Lead & Software Architect', org: 'Helpsy', href: 'https://helpsy.ir', note: 'Architecture, teams and servers · led the 2026 move to the rebuilt platform · Watch', current: true },
+  { id: 'barnabus', period: 'May 2026 — now', role: 'Tech Lead · Backend, Infrastructure & DevOps', org: 'Barnabus', href: 'https://barnabus.ai', note: 'Joined as Go backend engineer · lead the team · Go IAM, AWS, CI/CD, Watch', current: true },
+  { id: 'oje-cto', period: 'Nov 2026 — now', role: 'Co-founder & CTO', org: 'OjeAmoozesh', href: 'https://ojeamoozesh.ir', note: 'Back at the platform I co-founded · rebuilding it on .NET 10 and Next.js', current: true },
+  { id: 'bazyaft', period: 'Nov 2026 — now', role: 'Founder & Software Architect', org: 'Bazyaft', href: `${SITE}/#project-bazyaft`, note: 'Recyclables pickup platform for homes, businesses and industry', current: true },
   { id: 'gymivo', period: 'Sep 2025 — now', role: 'Co-founder & Backend Lead', org: 'Gymivo', href: `${SITE}/#project-gymivo`, note: 'Fitness platform launching at gymivo.ir · ASP.NET Core 10 API', current: true },
   { id: 'ta-ase', period: 'Sep 2026 — now', role: 'Teaching Assistant · Advanced Software Engineering', org: 'University of Isfahan', href: LINKEDIN, note: 'Graduate (M.Sc.) course taught by Dr. Sharbaf', current: true },
-  { id: 'barnabus', period: '2026', role: 'Go Engineer · Identity & Access', org: 'Barnabus', href: 'https://barnabus.ai', note: 'Designed and built SSO, MFA and OAuth2 / OIDC for a healthcare product family' },
-  { id: 'msc', period: '2025 — now', role: 'M.Sc. Software Engineering', org: 'University of Isfahan', href: LINKEDIN, note: 'Graduate program in progress · TA for Advanced Software Engineering', edu: true, current: true },
+  { id: 'msc', period: '2025 — now', role: 'M.Sc. Software Engineering', org: 'University of Isfahan', href: LINKEDIN, note: 'TOTEM paper submitted · thesis on interpretable ECG arrhythmia detection', edu: true, current: true },
   { id: 'ta', period: '2022 — 2023', role: 'Teaching Assistant · three undergraduate courses', org: 'University of Isfahan', href: LINKEDIN, note: 'Intro Programming · Data Structures & Algorithms · Social Networks, with Dr. Hosseini-Pozveh' },
   { id: 'bar1', period: 'Oct 2023 — Apr 2024', role: 'Full-Stack Developer', org: 'Bar1', href: 'https://bar1.ir', note: 'Internal panels of a freight-transport platform in .NET' },
   { id: 'kiosk', period: '2023 — now', role: 'Owner & Architect · Self-service kiosks', org: 'Kiosk Management', href: `${SITE}/#project-kiosk`, note: 'Designed and built end to end · in production behind varzesh.kish.ir, still maintained' },
@@ -113,9 +133,9 @@ const STACK = [
     ['Kafka', 'apachekafka', 'https://kafka.apache.org/'], ['MinIO', 'minio', 'https://min.io/'], ['Qdrant', 'qdrant', 'https://qdrant.tech/'],
   ]],
   ['Infra & observability', [
-    ['Docker', 'docker', 'https://www.docker.com/'], ['Kubernetes', 'kubernetes', 'https://kubernetes.io/'], ['nginx', 'nginx', 'https://nginx.org/'],
+    ['Docker', 'docker', 'https://www.docker.com/'], ['Kubernetes', 'kubernetes', 'https://kubernetes.io/'], ['AWS', null, 'https://aws.amazon.com/ec2/', 'AWS'], ['nginx', 'nginx', 'https://nginx.org/'],
     ['Linux', 'linux', 'https://kernel.org/'], ['GitLab CI', 'gitlab', 'https://docs.gitlab.com/ci/'], ['GitHub Actions', 'githubactions', 'https://github.com/features/actions'],
-    ['Grafana', 'grafana', 'https://grafana.com/'], ['Prometheus', 'prometheus', 'https://prometheus.io/'], ['OpenTelemetry', 'opentelemetry', 'https://opentelemetry.io/'],
+    ['Grafana', 'grafana', 'https://grafana.com/'], ['Prometheus', 'prometheus', 'https://prometheus.io/'], ['Loki', null, 'https://grafana.com/oss/loki/', 'Lk'], ['Tempo', null, 'https://grafana.com/oss/tempo/', 'Tp'], ['OpenTelemetry', 'opentelemetry', 'https://opentelemetry.io/'],
     ['Testcontainers', null, 'https://testcontainers.com/', 'TC'],
   ]],
   ['Frontend & tooling', [
@@ -126,6 +146,19 @@ const STACK = [
 ];
 // logos that are dark-on-transparent (invert on dark) or white (invert on light)
 const INVERT = { dark: new Set(['apachekafka', 'threejs', 'github']), light: new Set(['ollama', 'grpc']) };
+
+const RESEARCH = [
+  {
+    id: 'totem', kicker: 'PAPER · SUBMITTED', title: 'TOTEM', sub: 'Temporal reasoning with small language models', site: 'University of Isfahan',
+    lines: ['The model makes one extraction call, software', 'builds an evidence micro-graph and computes', 'Verified by replay · 14 small models on TIME'],
+    tags: ['SLM', 'Temporal reasoning', 'Evidence graphs', 'Python'],
+  },
+  {
+    id: 'thesis', kicker: 'M.SC. THESIS · PROPOSAL', title: 'ECG rhythm twin', sub: 'Interpretable arrhythmia detection', site: 'University of Isfahan',
+    lines: ['Patient-specific digital twin of the rhythm', 'Beat and episode level, without labels', 'Federated follow-up on edge, fog and cloud'],
+    tags: ['Digital twin', 'ECG', 'Federated learning', 'Python'],
+  },
+];
 
 const CONTACT = [
   { id: 'email', title: 'Email', value: EMAIL, sub: 'Fastest way to reach me', href: `mailto:${EMAIL}`, glyph: 'mail' },
@@ -153,6 +186,8 @@ const GLYPHS = {
   mail: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/>',
   linkedin: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>',
   arrow: '<path d="M7 17 17 7M9 7h8v8"/>',
+  book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/>',
+  recycle: '<path d="M7 19H4.8a1.8 1.8 0 0 1-1.6-2.7l3.3-5.6"/><path d="m11 19h8.2a1.8 1.8 0 0 0 1.6-2.7l-1.4-2.4"/><path d="m14 16-3 3 3 3"/><path d="M8.3 6.9 9.9 4.1a1.8 1.8 0 0 1 3.1 0l3.3 5.6"/><path d="m13.4 8.8 3.9 1 1-3.9"/><path d="m6.5 10.7-1-3.9-3.9 1"/>',
 };
 const glyph = (name, x, y, size, color, sw = 1.8) =>
   `<g transform="translate(${x},${y}) scale(${size / 24})" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${GLYPHS[name]}</g>`;
@@ -180,7 +215,7 @@ function mesh(t) {
   });
   return s;
 }
-const ROLES = ['Tech Lead & Software Architect', 'System Designer', 'Backend .NET & Go Engineer', 'Co-founder @ Gymivo'];
+const ROLES = ['Tech Lead & Software Architect', 'Co-founder & CTO @ OjeAmoozesh', 'Founder @ Bazyaft', 'Backend .NET & Go Engineer'];
 const TYPED = 'leading teams, designing scalable systems';
 function header(t) {
   const roleDur = 3, total = ROLES.length * roleDur;
@@ -271,7 +306,7 @@ ${fitText(hint, { x: W, y: 40, size: 12.5, width: hw, fill: t.muted, family: MON
 }
 
 /* ───────────────────────── project cards ───────────────────────── */
-function project(t, p) {
+function project(t, p, idx = PROJECTS.indexOf(p)) {
   const W = 600, H = 250;
   const lines = p.lines.map((l, i) =>
     `<circle cx="30" cy="${116 + i * 26}" r="2.5" fill="${t.accent}"/><text x="42" y="${121 + i * 26}" font-family="${FONT}" font-size="16" fill="${t.muted}">${esc(l)}</text>`).join('');
@@ -279,7 +314,7 @@ function project(t, p) {
   const siteW = measure(p.site, 12.5, { mono: true });
   return `${svgOpen(W, H, p.title)}
 ${cardFrame(t, W, H)}
-<g clip-path="url(#clip)">${sheen('sh', W, H, t, PROJECTS.indexOf(p) * 1.7)}</g>
+<g clip-path="url(#clip)">${sheen('sh', W, H, t, idx * 1.7)}</g>
 <text x="24" y="38" font-family="${MONO}" font-size="12" letter-spacing="1.5" fill="${t.accent}">${esc(p.kicker)}</text>
 ${pulseDot(t, W - 30, 33)}
 <text x="24" y="72" font-family="${FONT}" font-size="28" font-weight="800" fill="${t.text}">${esc(p.title)}</text>
@@ -408,6 +443,7 @@ for (const [name, t] of Object.entries(themes)) {
   BUTTONS.forEach((b) => out(`buttons/${b.id}-${name}.svg`, button(t, b)));
   SECTIONS.forEach((s) => out(`sections/${s.id}-${name}.svg`, banner(t, s)));
   PROJECTS.forEach((p) => out(`projects/${p.id}-${name}.svg`, project(t, p)));
+  RESEARCH.forEach((r, i) => out(`research/${r.id}-${name}.svg`, project(t, r, i + 2)));
   PRINCIPLES.forEach((p, i) => out(`principles/${i + 1}-${name}.svg`, principle(t, p, i)));
   EXPERIENCE.forEach((e, i) => out(`experience/${e.id}-${name}.svg`, experience(t, e, i, EXPERIENCE.length)));
   STACK.forEach(([group, items]) => {
@@ -440,9 +476,11 @@ ${PILLS.map((p) => link(p.href, pic(`assets/pills/${p.id}`, p.label, 'height="38
 ${BUTTONS.map((b) => link(b.href, pic(`assets/buttons/${b.id}`, `${b.label}: ${b.hint}`, 'height="56"'))).join('\n')}
 </p>
 ${section('about')}
-I am tech lead and software architect at **[Helpsy](https://helpsy.ir)**, a mental-health clinic platform: I designed its system architecture, lead the backend and frontend teams, and run the servers and delivery pipeline behind it. I am co-founder of **[Gymivo](${SITE}/#project-gymivo)**, a fitness platform launching soon, where I lead the backend. I also write **Go**, and designed and built the identity and access platform behind **[Barnabus](https://barnabus.ai)**. Before that I designed, built and still operate a self-service payment kiosk network that handles thousands of payments a day. It all started when I was a teenager, building websites for companies and online stores and hosting them myself.
+I am tech lead and software architect at **[Helpsy](https://helpsy.ir)**, a mental-health clinic platform: I designed its system architecture, lead the backend and frontend teams, run the servers and delivery pipeline, and in 2026 led its move to the rebuilt platform with zero-downtime releases and full observability. At **[Barnabus](https://barnabus.ai)** I joined as a Go backend engineer to build the identity platform behind their healthcare products, and now lead the backend and development team across architecture, AWS infrastructure, DevOps and delivery. For both I built **[Watch](${SITE}/#project-watch)**, a monitoring dashboard with AI-assisted analysis that made our support much faster.
 
-I like the hard parts: distributed systems, identity, payments and the infrastructure that keeps them honest. I am a graduate student in Software Engineering at the University of Isfahan, and I care about clean architecture, developer tooling and documentation people actually read.
+I also build my own products. I am back at **[OjeAmoozesh](https://ojeamoozesh.ir)**, the study-planning platform I co-founded as a teenager, now as co-founder and CTO, rebuilding it from the ground up. I founded **[Bazyaft](${SITE}/#project-bazyaft)**, a recyclables pickup platform for homes, businesses and industry, and co-founded **[Gymivo](${SITE}/#project-gymivo)**, a fitness platform launching soon. Before all that I designed, built and still operate a self-service payment kiosk network that handles thousands of payments a day.
+
+I like the hard parts: distributed systems, identity, payments and the infrastructure that keeps them honest. I am a graduate student in Software Engineering at the University of Isfahan, with a paper on temporal reasoning with small language models submitted and a thesis on interpretable ECG arrhythmia detection.
 ${section('building')}
 <p align="center">
 ${PROJECTS.map((p) => link(`${SITE}/#project-${p.id}`, pic(`assets/projects/${p.id}`, p.title, 'width="49%"'))).join('\n')}
@@ -459,6 +497,10 @@ ${PRINCIPLES.map((p, i) => link(`${SITE}/#principles`, pic(`assets/principles/${
 </p>
 ${section('experience')}
 ${EXPERIENCE.map((e) => link(e.href, pic(`assets/experience/${e.id}`, `${e.role} — ${e.org} (${e.period})`, 'width="100%"'))).join('\n')}
+${section('research')}
+<p align="center">
+${RESEARCH.map((r) => link(`${SITE}/#research`, pic(`assets/research/${r.id}`, `${r.title}: ${r.sub}`, 'width="49%"'))).join('\n')}
+</p>
 ${section('stack')}
 ${STACK.map(([group, items]) => `<p>
 ${link(`${SITE}/#stack`, pic(`assets/stack/_${slug(group)}`, group, 'height="44"'))}
