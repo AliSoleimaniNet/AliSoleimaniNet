@@ -100,6 +100,18 @@ const table = [
 ].join(String.fromCharCode(10));
 const block = `<!--START_SECTION:activity-->\n${lines.length || privateLine ? table : '_Quiet week on public repos._'}\n<!--END_SECTION:activity-->`;
 
+// Images on the output branch keep their URLs while their content changes every few hours, and GitHub's
+// image proxy caches by URL. Stamp every link with the output branch's current commit so a new render
+// always gets a new URL.
+let outputSha = '';
+try {
+  const r = await fetch(`https://api.github.com/repos/${USER}/${USER}/branches/output`, { headers });
+  if (r.ok) outputSha = ((await r.json())?.commit?.sha ?? '').slice(0, 10);
+} catch { /* keep the current stamps */ }
+
 const md = readFileSync(readme, 'utf8');
-const next = md.replace(/<!--START_SECTION:activity-->[\s\S]*?<!--END_SECTION:activity-->/, block);
-if (next !== md) { writeFileSync(readme, next); console.log('README activity updated'); } else console.log('no change');
+let next = md.replace(/<!--START_SECTION:activity-->[\s\S]*?<!--END_SECTION:activity-->/, block);
+if (/^[0-9a-f]{10}$/.test(outputSha)) {
+  next = next.replace(/(https:\/\/raw\.githubusercontent\.com\/AliSoleimaniNet\/AliSoleimaniNet\/output\/[^"'?\s)]+)(\?v=[0-9a-f]+)?/g, `$1?v=${outputSha}`);
+}
+if (next !== md) { writeFileSync(readme, next); console.log('README updated'); } else console.log('no change');

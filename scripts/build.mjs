@@ -542,5 +542,7 @@ ${CONTACT.map((c) => link(c.href, pic(`assets/contact/${c.id}`, `${c.title}: ${c
   <sub>Every card on this page is a link. Stats, repository cards and the activity list are regenerated every 6 hours by <a href=".github/workflows">GitHub Actions</a>.</sub>
 </p>
 `;
-writeFileSync(readmePath, md);
+// Keep the output-branch stamp the activity job last wrote (see scripts/activity.mjs).
+const stamp = /raw\.githubusercontent\.com\/AliSoleimaniNet\/AliSoleimaniNet\/output\/[^"?\s)]+\?v=([0-9a-f]+)/.exec(prev)?.[1];
+writeFileSync(readmePath, stamp ? md.replace(/(https:\/\/raw\.githubusercontent\.com\/AliSoleimaniNet\/AliSoleimaniNet\/output\/[^"'?\s)]+)/g, `$1?v=${stamp}`) : md);
 console.log('assets and README written');

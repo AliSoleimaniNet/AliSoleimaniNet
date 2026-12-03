@@ -7,11 +7,16 @@ on:
   schedule:
     - cron: "37 */6 * * *"
   workflow_dispatch:
+  # right after new images land on the output branch, so the README links to them at once
+  workflow_run:
+    workflows: [profile-assets]
+    types: [completed]
 
 permissions: {}
 
 jobs:
   update:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: write
