@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="186" height="38" viewBox="0 0 186 38" role="img" aria-label="Founder @ KioSell">
+<rect x=".5" y=".5" width="185" height="37" rx="19" fill="#ffffff" stroke="rgba(8,145,178,0.35)"/>
+<rect x=".5" y=".5" width="185" height="37" rx="19" fill="rgba(8,145,178,0.08)"/>
+<g transform="translate(14,10) scale(0.75)" fill="none" stroke="#0891b2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></g>
+<text x="40" y="24" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#0f172a" text-anchor="start" textLength="124.4" lengthAdjust="spacingAndGlyphs" >Founder @ KioSell</text>
+<g transform="translate(166,14) scale(0.4166666666666667)" fill="none" stroke="#526077" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></g>
+</svg>
