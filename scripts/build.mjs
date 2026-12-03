@@ -5,6 +5,7 @@
 import { writeFileSync, mkdirSync, readFileSync, existsSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import {
   themes, esc, measure, fitText, svgOpen, pulseDot, sheen, cardFrame, tagRow, inlineIcon,
   FONT, MONO, SITE, GH, LINKEDIN, EMAIL, RAW, FEATURED_REPOS,
@@ -457,8 +458,13 @@ for (const [name, t] of Object.entries(themes)) {
 }
 
 /* ───────────────────────── README ───────────────────────── */
+// Local assets carry a content hash (?v=) so GitHub's image cache can never serve an old version.
+const ver = (file) => {
+  const p = join(root, file);
+  return existsSync(p) ? `${file}?v=${createHash('sha1').update(readFileSync(p)).digest('hex').slice(0, 8)}` : file;
+};
 const pic = (base, alt, attrs = '') =>
-  `<picture><source media="(prefers-color-scheme: dark)" srcset="${base}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="${base}-light.svg"><img src="${base}-dark.svg" alt="${esc(alt)}" ${attrs}></picture>`;
+  `<picture><source media="(prefers-color-scheme: dark)" srcset="${ver(`${base}-dark.svg`)}"><source media="(prefers-color-scheme: light)" srcset="${ver(`${base}-light.svg`)}"><img src="${ver(`${base}-dark.svg`)}" alt="${esc(alt)}" ${attrs}></picture>`;
 const link = (href, inner) => `<a href="${href}">${inner}</a>`;
 const section = (id) => { const s = SECTIONS.find((x) => x.id === id); return `\n<br>\n\n${link(s.href, pic(`assets/sections/${s.id}`, `${s.n} ${s.title}`, 'width="100%"'))}\n`; };
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');

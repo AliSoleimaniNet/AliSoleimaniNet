@@ -18,9 +18,20 @@ const repoLink = (name) => `[${name.split('/')[1] === USER ? name : name.replace
 
 const lines = [];
 const pushSeen = new Map(); // repo|day -> line index, to merge pushes on the same day
+// A repository that was public when the event happened may be private now: list only repositories
+// that are public today. Names are never logged.
+const visibility = new Map();
+async function isPublicNow(name) {
+  if (!visibility.has(name)) {
+    const r = await fetch(`https://api.github.com/repos/${name}`, { headers });
+    visibility.set(name, r.ok && (await r.json()).private === false);
+  }
+  return visibility.get(name);
+}
+
 for (const e of Array.isArray(events) ? events : []) {
   const repo = e.repo?.name;
-  if (!repo || HIDE.has(repo)) continue;
+  if (!repo || HIDE.has(repo) || !(await isPublicNow(repo))) continue;
   const d = day(e.created_at), p = e.payload || {};
   if (e.type === 'PushEvent') {
     const n = p.size ?? p.commits?.length ?? 1;
