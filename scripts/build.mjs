@@ -76,6 +76,11 @@ const PROJECTS = [
     tags: ['.NET 11', 'PostGIS', 'SignalR', 'Next.js', 'PWA'],
   },
   {
+    id: 'greenhouse', kicker: 'PARTNER · IN DEVELOPMENT', title: 'Smart Greenhouse', sub: 'IoT monitoring for greenhouses, zone by zone', site: 'with a partner',
+    lines: ['ESP32 boards → MQTT 5 (EMQX) → Redis Streams worker', 'Acknowledged, duplicate-safe telemetry in TimescaleDB', 'Research and our own greenhouse, mushrooms first'],
+    tags: ['TypeScript', 'MQTT 5', 'Redis Streams', 'TimescaleDB', 'Next.js'],
+  },
+  {
     id: 'gymivo', kicker: 'CO-FOUNDER & CTO · LAUNCHING SOON', title: 'Gymivo', sub: 'Fitness platform for athletes and coaches', site: 'gymivo.ir',
     lines: ['Find a coach, get a workout plan, track progress', '3D exercise animations and muscle maps', 'Co-founder and CTO, I designed the .NET backend'],
     tags: ['.NET 10', 'Clean Arch', 'EF Core', 'PostgreSQL', 'Next.js'],
@@ -109,6 +114,7 @@ const EXPERIENCE = [
   { id: 'gymivo', period: 'Sep 2025 — now', role: 'Co-founder & CTO', org: 'Gymivo', href: `${SITE}/#project-gymivo`, note: 'Fitness platform launching at gymivo.ir · ASP.NET Core 10 API, Next.js', current: true },
   { id: 'kiosell', period: 'Jun 2026 — now', role: 'Founder & Software Architect', org: 'KioSell', href: `${SITE}/#project-kiosell`, note: 'Multi-tenant commerce & reservation SaaS in development · .NET 10, Go, Next.js', current: true },
   { id: 'bazyaft', period: 'Nov 2026 — now', role: 'Creator & Software Architect', org: 'Bazyaft', href: `${SITE}/#project-bazyaft`, note: 'My own recyclables pickup software · delivering it to a collection team', current: true },
+  { id: 'greenhouse', period: 'Nov 2026 — now', role: 'Partner · Engineering, Research & Cultivation', org: 'Smart Greenhouse', href: `${SITE}/#project-greenhouse`, note: 'IoT greenhouse platform built with a partner · plus our own greenhouse', current: true },
   { id: 'ta-ase', period: 'Sep 2026 — now', role: 'Teaching Assistant · Advanced Software Engineering', org: 'University of Isfahan', href: LINKEDIN, note: 'Graduate (M.Sc.) course taught by Dr. Sharbaf', current: true },
   { id: 'msc', period: '2025 — now', role: 'M.Sc. Software Engineering', org: 'University of Isfahan', href: LINKEDIN, note: 'TOTEM paper submitted · thesis on interpretable ECG arrhythmia detection', edu: true, current: true },
   { id: 'ta', period: '2022 — 2023', role: 'Teaching Assistant · three undergraduate courses', org: 'University of Isfahan', href: LINKEDIN, note: 'Intro Programming · Data Structures & Algorithms · Social Networks, with Dr. Hosseini-Pozveh' },
@@ -486,7 +492,7 @@ ${BUTTONS.map((b) => link(b.href, pic(`assets/buttons/${b.id}`, `${b.label}: ${b
 ${section('about')}
 I am **Ali Soleimani** (Ali Soleimani Dorcheh), tech lead and software architect at **[Helpsy](https://helpsy.ir)**, a mental-health clinic platform: I designed its system architecture, lead the backend and frontend teams, run the servers and delivery pipeline, and in 2026 led its move to the rebuilt platform with zero-downtime releases and full observability. At **[Barnabus](https://barnabus.ai)** I joined as a Go backend engineer to build the identity platform behind their healthcare products, and now lead the backend and development team across architecture, AWS infrastructure, DevOps and delivery. For both I built **[Watch](${SITE}/#project-watch)**, a monitoring dashboard with AI-assisted analysis that made our support much faster.
 
-I also build my own products. I am back at **[OjeAmoozesh](https://ojeamoozesh.ir)**, the study-planning platform I co-founded as a teenager, now as co-founder and CTO, rebuilding it from the ground up. I am also co-founder and CTO of **[Gymivo](${SITE}/#project-gymivo)**, a fitness platform launching soon, and I am building **[KioSell](${SITE}/#project-kiosell)**, a commerce and reservation SaaS I founded. **[Bazyaft](${SITE}/#project-bazyaft)** is a recyclables pickup platform I designed and built as my own software: I am delivering it to a collection team now, and may offer it to other teams or open-source it later. Before all that I designed, built and still operate a self-service payment kiosk network that handles thousands of payments a day.
+I also build my own products. I am back at **[OjeAmoozesh](https://ojeamoozesh.ir)**, the study-planning platform I co-founded as a teenager, now as co-founder and CTO, rebuilding it from the ground up. I am also co-founder and CTO of **[Gymivo](${SITE}/#project-gymivo)**, a fitness platform launching soon, and I am building **[KioSell](${SITE}/#project-kiosell)**, a commerce and reservation SaaS I founded. **[Bazyaft](${SITE}/#project-bazyaft)** is a recyclables pickup platform I designed and built as my own software: I am delivering it to a collection team now, and may offer it to other teams or open-source it later. With a partner I am building a **[smart greenhouse platform](${SITE}/#project-greenhouse)**, from the IoT engine to our own greenhouse. Before all that I designed, built and still operate a self-service payment kiosk network that handles thousands of payments a day.
 
 I like the hard parts: distributed systems, identity, payments and the infrastructure that keeps them honest. I am a graduate student in Software Engineering at the University of Isfahan, with a paper on temporal reasoning with small language models submitted and a thesis on interpretable ECG arrhythmia detection. A [Persian version](${SITE}/fa/) of my site is also available.
 ${section('building')}
